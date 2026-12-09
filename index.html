@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <meta name="description" content="Find a suggested EU baby clothing size from the baby's length or age. No account required." />
+    <title>Baby clothes size calculator</title>
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>What size should I buy?</h1>
+        <p>Enter the baby’s length or age to find a suggested EU clothing size.</p>
+      </header>
+
+      <form id="size-form" autocomplete="off" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="length">Length</label>
+            <div class="input">
+              <input id="length" type="number" inputmode="decimal" step="any" aria-describedby="length-unit feedback" />
+              <span id="length-unit">cm</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input">
+              <input id="age" type="number" inputmode="decimal" step="any" aria-describedby="age-unit feedback" />
+              <span id="age-unit">months</span>
+            </div>
+          </div>
+        </div>
+        <button type="submit">Find size</button>
+        <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+        <div id="result" aria-live="polite" aria-atomic="true"></div>
+        <noscript>Enable JavaScript to calculate a size.</noscript>
+      </form>
+
+      <footer>
+        Sizing varies by brand. <a href="https://www.c-and-a.com/eu/en/shop/baby-clothes-sizes">C&amp;A size guide</a>
+      </footer>
+    </main>
+  </body>
+</html>

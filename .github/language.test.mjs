@@ -3,17 +3,14 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { chooseLanguage, parseMeasurement, translations } from '../language.mjs';
 
-test('uses the first supported browser preference and falls back to English', () => {
-  assert.equal(chooseLanguage(['es-ES', 'en-US']), 'es');
-  assert.equal(chooseLanguage(['en-GB', 'es']), 'en');
-  assert.equal(chooseLanguage(['fr', 'es-AR']), 'es');
-  assert.equal(chooseLanguage(['fr', 'de']), 'en');
-});
-
-test('a saved supported choice overrides the browser language', () => {
-  assert.equal(chooseLanguage(['es-ES'], 'en'), 'en');
-  assert.equal(chooseLanguage(['en-US'], 'es'), 'es');
-  assert.equal(chooseLanguage(['es-ES'], 'fr'), 'es');
+test('uses Spanish or English from the primary browser locale, with English as fallback', () => {
+  assert.equal(chooseLanguage('es'), 'es');
+  assert.equal(chooseLanguage('es-ES'), 'es');
+  assert.equal(chooseLanguage('ES-ar'), 'es');
+  assert.equal(chooseLanguage('en-GB'), 'en');
+  assert.equal(chooseLanguage('fr-FR'), 'en');
+  assert.equal(chooseLanguage('de'), 'en');
+  assert.equal(chooseLanguage(), 'en');
 });
 
 test('both languages cover the form and result messages', () => {

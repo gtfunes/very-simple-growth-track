@@ -2,7 +2,6 @@ export const translations = {
   en: {
     title: 'Baby clothes size calculator',
     description: 'Find a suggested EU baby clothing size from length, weight, or age. No account required.',
-    language: 'Language',
     heading: 'What size should I buy?',
     intro: 'Enter the baby’s length, weight, or age to get a suggested EU clothing size.',
     length: 'Length',
@@ -45,7 +44,6 @@ export const translations = {
   es: {
     title: 'Calculadora de tallas de ropa para bebés',
     description: 'Encuentra una talla europea de ropa para bebé según la longitud, el peso o la edad. No necesitas una cuenta.',
-    language: 'Idioma',
     heading: '¿Qué talla compro?',
     intro: 'Introduce la longitud, el peso o la edad del bebé para obtener una talla europea recomendada.',
     length: 'Longitud',
@@ -87,13 +85,8 @@ export const translations = {
   },
 };
 
-export function chooseLanguage(preferredLanguages, savedLanguage) {
-  if (Object.hasOwn(translations, savedLanguage)) return savedLanguage;
-  for (const locale of preferredLanguages) {
-    const language = locale.toLowerCase().split('-')[0];
-    if (Object.hasOwn(translations, language)) return language;
-  }
-  return 'en';
+export function chooseLanguage(locale = '') {
+  return locale.split('-')[0].toLowerCase() === 'es' ? 'es' : 'en';
 }
 
 export function parseMeasurement(value) {

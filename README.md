@@ -4,7 +4,7 @@ Enter a baby's length in centimetres, weight in kilograms, or age in months to g
 
 ## Language
 
-The page chooses English or Spanish from the browser’s language preferences. English is the fallback. The language picker saves a manual choice on the device. It does not save measurements.
+The page uses the browser’s primary language. It displays Spanish when the browser language is Spanish and English in all other cases.
 
 ## Sizing
 

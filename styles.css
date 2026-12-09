@@ -66,7 +66,6 @@ label {
 button:focus-visible,
 select:focus-visible,
 summary:focus-visible,
-input[type="date"]:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
@@ -108,17 +107,25 @@ input {
   min-width: 0;
 }
 
-.shopping-fields :is(select, input),
+.shopping-fields :is(select, .date-control),
 .percentile-fields select { margin-top: auto; }
 
-input[type="date"] {
-  padding-inline: 0.65rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.55rem;
-  background-color: #fffdfa;
+.date-control {
+  height: 3rem;
+  padding-inline-end: 0;
 }
 
-input[type="date"][aria-invalid] { border-color: var(--error); }
+.date-control input {
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 0.65rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.date-control input::-webkit-date-and-time-value { text-align: start; }
 
 details { margin-top: 1rem; }
 

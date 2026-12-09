@@ -1,7 +1,7 @@
 {
   "name": "Baby Clothes Size",
   "short_name": "Baby Size",
-  "description": "Find a suggested EU baby clothing size from length, weight, or age.",
+  "description": "Find a suggested baby clothing size from length, weight, or age.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

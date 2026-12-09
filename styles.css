@@ -66,6 +66,7 @@ label {
 button:focus-visible,
 select:focus-visible,
 summary:focus-visible,
+input[type="date"]:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
@@ -95,6 +96,30 @@ input {
   font-size: 0.875rem;
 }
 
+.shopping-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  margin-top: 1rem;
+}
+
+.shopping-fields .field,
+.percentile-fields .field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shopping-fields :is(select, input),
+.percentile-fields select { margin-top: auto; }
+
+input[type="date"] {
+  padding-inline: 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  background-color: #fffdfa;
+}
+
+input[type="date"][aria-invalid] { border-color: var(--error); }
+
 details { margin-top: 1rem; }
 
 summary {
@@ -108,13 +133,6 @@ details p {
   color: #46554c;
   line-height: 1.5;
 }
-
-.percentile-fields .field {
-  display: flex;
-  flex-direction: column;
-}
-
-.percentile-fields select { margin-top: auto; }
 
 @media (max-width: 30rem) {
   .percentile-fields .field:first-child { grid-column: 1 / -1; }
@@ -205,6 +223,13 @@ button:hover { background: #184936; }
   padding-top: 0.65rem;
   border-top: 1px solid #c3d6c8;
   font-size: 0.9375rem;
+}
+
+.result-guide {
+  justify-self: start;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 footer {

@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f1e8" />
-    <meta name="description" content="Find a suggested EU baby clothing size from length, weight, or age. No account required." />
+    <meta name="description" content="Find a suggested baby clothing size from length, weight, or age. No account required." />
     <title>Baby clothes size calculator</title>
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-180.png" />
@@ -18,7 +18,7 @@
     <main>
       <header>
         <h1 data-i18n="heading">What size should I buy?</h1>
-        <p data-i18n="intro">Enter the baby’s length, weight, or age to get a suggested EU clothing size.</p>
+        <p data-i18n="intro">Enter the baby’s length, weight, or age to get a suggested clothing size.</p>
       </header>
 
       <form id="size-form" autocomplete="off" novalidate>
@@ -45,9 +45,22 @@
             </div>
           </div>
         </div>
+        <div class="fields shopping-fields">
+          <div class="field">
+            <label for="size-guide" data-i18n="sizeGuideField">Size guide</label>
+            <select id="size-guide">
+              <option value="little-labels">Little Labels</option>
+              <option value="carters">Carter’s</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wear-date" data-i18n="wearDate">Wear date (optional)</label>
+            <input id="wear-date" type="date" aria-describedby="feedback" />
+          </div>
+        </div>
         <details>
           <summary data-i18n="percentiles">Use growth percentiles</summary>
-          <p data-i18n="percentileHelp">WHO percentiles can fill in missing measurements. Enter the baby’s age when the percentiles were recorded.</p>
+          <p data-i18n="percentileHelp">WHO percentiles can fill in missing measurements. Use the baby’s current age and recent percentiles.</p>
           <div class="fields percentile-fields">
             <div class="field">
               <label for="growth-chart" data-i18n="chart">WHO chart</label>
@@ -88,7 +101,7 @@
       </form>
 
       <footer>
-        <span data-i18n="brandNote">Sizing varies by brand.</span> <a href="https://www.thelittlelabels.com/pages/size-guide" data-i18n="sizeGuide">Little Labels EU size guide</a>
+        <span data-i18n="brandNote">Sizing varies by brand.</span>
       </footer>
     </main>
   </body>

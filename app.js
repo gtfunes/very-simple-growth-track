@@ -59,8 +59,15 @@ function renderSuggestion() {
   }
 
   const size = document.createElement('strong');
-  size.textContent = `EU ${suggestion.size}`;
-  const detail = document.createElement('span');
+  size.className = 'result-size';
+  size.textContent = `${suggestion.size} `;
+  const system = document.createElement('span');
+  system.className = 'result-system';
+  system.textContent = 'EU';
+  size.append(system);
+
+  const detail = document.createElement('p');
+  detail.className = 'result-basis';
   detail.textContent = messages.basis[suggestion.basis];
   result.append(size, detail);
 
@@ -73,10 +80,15 @@ function renderSuggestion() {
   }
   if (suggestion.incompletePercentile) notes.push(messages.incompletePercentile);
   if (suggestion.belowRange) notes.push(messages.belowRange);
-  for (const message of notes) {
-    const note = document.createElement('span');
-    note.textContent = message;
-    result.append(note);
+  if (notes.length) {
+    const noteGroup = document.createElement('div');
+    noteGroup.className = 'result-notes';
+    for (const message of notes) {
+      const note = document.createElement('p');
+      note.textContent = message;
+      noteGroup.append(note);
+    }
+    result.append(noteGroup);
   }
 }
 

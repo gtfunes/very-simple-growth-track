@@ -46,7 +46,7 @@ form {
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: clamp(0.65rem, 3vw, 1rem);
 }
 
@@ -66,6 +66,8 @@ label {
 
 .input:focus-within,
 button:focus-visible,
+select:focus-visible,
+summary:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
@@ -74,6 +76,7 @@ a:focus-visible {
 .input:has([aria-invalid]) { border-color: var(--error); }
 
 input,
+select,
 button {
   font: inherit;
   color: inherit;
@@ -96,6 +99,29 @@ input::-webkit-outer-spin-button { appearance: none; }
 .input span {
   color: #46554c;
   font-size: 0.875rem;
+}
+
+details { margin-top: 1rem; }
+
+summary {
+  color: var(--green);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+details p {
+  margin: 0.6rem 0 0.8rem;
+  color: #46554c;
+  line-height: 1.5;
+}
+
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  background: #fffdfa;
 }
 
 button {
@@ -141,7 +167,3 @@ footer {
 }
 
 a { color: var(--green); }
-
-@media (max-width: 20rem) {
-  .fields { grid-template-columns: 1fr; }
-}

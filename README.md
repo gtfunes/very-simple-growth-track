@@ -1,10 +1,12 @@
 # Baby Clothes Size
 
-Enter a baby's length in centimetres or age in months to get one suggested EU clothing size. The calculator uses length when provided. An age-only result is an estimate. Entries stay in the current page and are never saved or sent by the app.
+Enter a baby's length in centimetres, weight in kilograms, or age in months to get one suggested EU clothing size. Entries stay in the current page and are never saved or sent by the app.
 
 ## Sizing
 
-The calculator uses the baby sizes from the [C&A size guide](https://www.c-and-a.com/eu/en/shop/baby-clothes-sizes). Between length cutoffs, it selects the next size up. When age bands meet, it selects the band that starts at the entered age. For age alone below one month, it suggests size 56 because the smallest sizes depend on length.
+The [Little Labels EU size guide](https://www.thelittlelabels.com/pages/size-guide) covers sizes 56 to 92. The calculator selects the smallest size whose upper limits cover the available measurements. If length and weight point to different sizes, it picks the larger size. With age alone, the result is an estimate based on the retailer's age bands.
+
+The optional percentile fields use WHO [length-for-age](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age) and [weight-for-age](https://www.who.int/tools/child-growth-standards/standards/weight-for-age) tables for ages 0 to 24 months. Select the same chart as the original percentile. The calculator interpolates between published monthly values and uses estimates only for missing measurements. Age bands are used only when there are no measured or estimated dimensions.
 
 ## Run locally
 

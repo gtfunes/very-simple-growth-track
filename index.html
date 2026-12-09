@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f1e8" />
-    <meta name="description" content="Find a suggested EU baby clothing size from the baby's length or age. No account required." />
+    <meta name="description" content="Find a suggested EU baby clothing size from length, weight, or age. No account required." />
     <title>Baby clothes size calculator</title>
     <link rel="icon" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-180.png" />
@@ -18,7 +18,7 @@
     <main>
       <header>
         <h1>What size should I buy?</h1>
-        <p>Enter the baby’s length or age to find a suggested EU clothing size.</p>
+        <p>Enter the baby’s length, weight, or age to get a suggested EU clothing size.</p>
       </header>
 
       <form id="size-form" autocomplete="off" novalidate>
@@ -31,6 +31,13 @@
             </div>
           </div>
           <div class="field">
+            <label for="weight">Weight</label>
+            <div class="input">
+              <input id="weight" type="number" inputmode="decimal" step="any" aria-describedby="weight-unit feedback" />
+              <span id="weight-unit">kg</span>
+            </div>
+          </div>
+          <div class="field">
             <label for="age">Age</label>
             <div class="input">
               <input id="age" type="number" inputmode="decimal" step="any" aria-describedby="age-unit feedback" />
@@ -38,6 +45,42 @@
             </div>
           </div>
         </div>
+        <details>
+          <summary>Use growth percentiles</summary>
+          <p>Use percentiles from a WHO chart to estimate missing measurements. Enter the age in months when they were recorded.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="growth-chart">WHO chart</label>
+              <select id="growth-chart">
+                <option value="">Select a chart</option>
+                <option value="girls">Girls</option>
+                <option value="boys">Boys</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="length-percentile">Length percentile</label>
+              <select id="length-percentile">
+                <option value="">Unknown</option>
+                <option value="3">3rd</option>
+                <option value="15">15th</option>
+                <option value="50">50th</option>
+                <option value="85">85th</option>
+                <option value="97">97th</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="weight-percentile">Weight percentile</label>
+              <select id="weight-percentile">
+                <option value="">Unknown</option>
+                <option value="3">3rd</option>
+                <option value="15">15th</option>
+                <option value="50">50th</option>
+                <option value="85">85th</option>
+                <option value="97">97th</option>
+              </select>
+            </div>
+          </div>
+        </details>
         <button type="submit">Find size</button>
         <div id="feedback" aria-live="polite" aria-atomic="true"></div>
         <div id="result" aria-live="polite" aria-atomic="true"></div>
@@ -45,7 +88,7 @@
       </form>
 
       <footer>
-        Sizing varies by brand. <a href="https://www.c-and-a.com/eu/en/shop/baby-clothes-sizes">C&amp;A size guide</a>
+        Sizing varies by brand. <a href="https://www.thelittlelabels.com/pages/size-guide">Little Labels EU size guide</a>
       </footer>
     </main>
   </body>

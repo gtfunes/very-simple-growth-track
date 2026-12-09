@@ -23,10 +23,10 @@ export function suggestSize({
 } = {}) {
   const limits = sizes.at(-1);
   if (length !== null && (!Number.isFinite(length) || length <= 0 || length > limits.maxLength)) {
-    return { field: 'length', error: 'Enter a length above 0 and up to 92 cm.' };
+    return { field: 'length', error: 'invalidLength' };
   }
   if (weight !== null && (!Number.isFinite(weight) || weight <= 0 || weight > limits.maxWeight)) {
-    return { field: 'weight', error: 'Enter a weight above 0 and up to 14 kg.' };
+    return { field: 'weight', error: 'invalidWeight' };
   }
 
   const needsLength = length === null && lengthPercentile !== null;
@@ -43,13 +43,13 @@ export function suggestSize({
       return { size, basis: 'age', incompletePercentile };
     }
     if (age !== null || incompletePercentile) {
-      return { field: 'age', error: 'Enter an age from 0 to 24 months.' };
+      return { field: 'age', error: 'invalidAge' };
     }
-    return { error: 'Enter a length, weight, or age.' };
+    return { error: 'missingInputs' };
   }
 
   if (knownLength > limits.maxLength || knownWeight > limits.maxWeight) {
-    return { error: 'The percentile estimate is above this size guide. Try a direct measurement or a larger size guide.' };
+    return { error: 'estimateAboveGuide' };
   }
 
   const lengthSize = sizes.find(({ maxLength }) => knownLength === null || knownLength <= maxLength).size;

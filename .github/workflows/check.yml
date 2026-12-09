@@ -19,4 +19,4 @@ jobs:
         with:
           node-version: 24
       - run: node .github/check.mjs
-      - run: node --test .github/sizing.test.mjs
+      - run: node --test .github/*.test.mjs

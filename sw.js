@@ -1,7 +1,7 @@
 // Offline fallback for the app shell. Network first, so a new deploy shows up on the next load;
 // the cache only answers when the network is down or too slow.
 const CACHE_PREFIX = 'very-simple-growth-track-v';
-const CACHE = CACHE_PREFIX + '2';
+const CACHE = CACHE_PREFIX + '3';
 const NETWORK_TIMEOUT_MS = 3000;
 const ASSETS = [
   './',
@@ -10,6 +10,7 @@ const ASSETS = [
   'app.js',
   'manifest.webmanifest',
   'sizing.mjs',
+  'language.mjs',
   'growth-percentiles.mjs',
   'icons/icon-180.png',
   'icons/icon-192.png',

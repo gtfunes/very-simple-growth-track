@@ -20,6 +20,17 @@ main {
 
 header { padding-inline: clamp(0rem, 3vw, 1rem); }
 
+.language-picker {
+  margin-bottom: 1rem;
+  text-align: end;
+}
+
+.language-picker select {
+  width: auto;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+}
+
 h1 {
   margin: 0;
   max-width: 13ch;
@@ -90,11 +101,7 @@ input {
   border: 0;
   background: transparent;
   outline: none;
-  appearance: textfield;
 }
-
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button { appearance: none; }
 
 .input span {
   color: #46554c;

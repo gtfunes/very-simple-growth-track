@@ -2,6 +2,10 @@
 
 Enter a baby's length in centimetres, weight in kilograms, or age in months to get one suggested EU clothing size. Entries stay in the current page and are never saved or sent by the app.
 
+## Language
+
+The page chooses English or Spanish from the browser’s language preferences. English is the fallback. The language picker saves a manual choice on the device. It does not save measurements.
+
 ## Sizing
 
 The [Little Labels EU size guide](https://www.thelittlelabels.com/pages/size-guide) covers sizes 56 to 92. The calculator selects the smallest size whose upper limits cover the available measurements. If length and weight point to different sizes, it picks the larger size. With age alone, the result is an estimate based on the retailer's age bands.
@@ -20,7 +24,7 @@ Open [localhost:5173](http://localhost:5173). To test offline mode, use [growth-
 
 ```sh
 node .github/check.mjs
-node --test .github/sizing.test.mjs
+node --test .github/*.test.mjs
 ```
 
 GitHub Actions runs both commands on pull requests and pushes to `main`. To publish, configure GitHub Pages to deploy from the root of `main`. The app needs no build or dependencies. Its relative paths also work under the default GitHub Pages repository URL.

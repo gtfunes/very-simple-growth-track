@@ -24,6 +24,12 @@ python3 -m http.server 5173
 
 Open [localhost:5173](http://localhost:5173). To test offline mode, use [growth-track.localhost:5173](http://growth-track.localhost:5173). The app skips service worker registration on plain localhost and 127.0.0.1.
 
+## Analytics
+
+The production site at [size.gtfunes.com](https://size.gtfunes.com/) loads Google Analytics 4 after the page loads. The tag is skipped on other hosts and when the browser sends Do Not Track or Global Privacy Control.
+
+The app configures page views without the URL query or fragment. It sends no calculator events, measurements, percentiles, dates, or size results. Advertising features and Google Signals are off. Google Analytics may set analytics cookies. Disable Enhanced Measurement in the Size web stream to keep automatic interaction tracking off.
+
 ## Checks and publishing
 
 ```sh
